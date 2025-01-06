@@ -21,7 +21,7 @@ import {
   RadioButtonGroup,
 } from '@grafana/ui';
 import { NumberValueEditor } from 'app/core/components/OptionsUI/number';
-import { SliderValueEditor } from 'app/core/components/OptionsUI/slider';
+// import { SliderValueEditor } from 'app/core/components/OptionsUI/slider';
 import {
   ColorDimensionEditor,
   ResourceDimensionEditor,
@@ -77,7 +77,7 @@ export const StyleEditor = (props: Props) => {
     onChange({ ...value, color: colorValue });
   };
 
-  const onOpacityChange = (opacityValue: number | undefined) => {
+  const onOpacityChange = (opacityValue: ScalarDimensionConfig | undefined) => {
     onChange({ ...value, opacity: opacityValue });
   };
 
@@ -178,24 +178,24 @@ export const StyleEditor = (props: Props) => {
             </InlineLabel>
           </InlineField>
         </InlineFieldRow>
-        <InlineFieldRow>
-          <InlineField label="Opacity" labelWidth={10} grow>
-            <SliderValueEditor
-              value={value?.opacity ?? defaultStyleConfig.opacity}
-              context={context}
-              onChange={onOpacityChange}
-              item={
-                {
-                  settings: {
-                    min: 0,
-                    max: 1,
-                    step: 0.1,
-                  },
-                } as FieldConfigPropertyItem
-              }
-            />
-          </InlineField>
-        </InlineFieldRow>
+        {/*<InlineFieldRow>*/}
+        {/*  <InlineField label="Opacity" labelWidth={10} grow>*/}
+        {/*    <SliderValueEditor*/}
+        {/*      value={value?.opacity ?? defaultStyleConfig.opacity}*/}
+        {/*      context={context}*/}
+        {/*      onChange={onOpacityChange}*/}
+        {/*      item={*/}
+        {/*        {*/}
+        {/*          settings: {*/}
+        {/*            min: 0,*/}
+        {/*            max: 1,*/}
+        {/*            step: 0.1,*/}
+        {/*          },*/}
+        {/*        } as FieldConfigPropertyItem*/}
+        {/*      }*/}
+        {/*    />*/}
+        {/*  </InlineField>*/}
+        {/*</InlineFieldRow>*/}
       </>
     );
   }
@@ -271,18 +271,17 @@ export const StyleEditor = (props: Props) => {
         />
       </Field>
       <Field label={'Fill opacity'}>
-        <SliderValueEditor
+        <ScalarDimensionEditor
           value={value?.opacity ?? defaultStyleConfig.opacity}
           context={context}
           onChange={onOpacityChange}
           item={
-            {
-              settings: {
-                min: 0,
-                max: 1,
-                step: 0.1,
-              },
-            } as FieldConfigPropertyItem
+              {
+                settings: {
+                  min: defaultStyleConfig.opacity.min,
+                  max: defaultStyleConfig.opacity.max,
+                },
+              } as StandardEditorsRegistryItem
           }
         />
       </Field>

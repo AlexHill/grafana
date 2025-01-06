@@ -119,7 +119,7 @@ export const networkLayer: MapLayerRegistryItem<NetworkConfig> = {
         const edgeTextConfig = edgeStyle.config.textConfig;
         const edgeId = Number(feature.getId());
         const coordinates = geom.getCoordinates();
-        const opacity = edgeStyle.config.opacity ?? 1;
+        const opacity = edgeStyle.config.opacity?.fixed ?? 1;
         if (coordinates && edgeDims) {
           const segmentStartCoords = coordinates[0];
           const segmentEndCoords = coordinates[1];

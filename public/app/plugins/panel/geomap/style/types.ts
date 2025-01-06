@@ -21,7 +21,7 @@ export enum GeometryTypeId {
 // StyleConfig is saved in panel json and is used to configure how items get rendered
 export interface StyleConfig {
   color?: ColorDimensionConfig;
-  opacity?: number; // defaults to 80%
+  opacity?: ScalarDimensionConfig; // defaults to 40%
 
   // For non-points
   lineWidth?: number;
@@ -40,6 +40,7 @@ export interface StyleConfig {
 }
 
 export const DEFAULT_SIZE = 5;
+export const DEFAULT_OPACITY = 0.4;
 
 export enum TextAlignment {
   Left = 'left',
@@ -71,7 +72,12 @@ export const defaultStyleConfig = Object.freeze({
   color: {
     fixed: 'dark-green', // picked from theme
   },
-  opacity: 0.4,
+  opacity: {
+    fixed: DEFAULT_OPACITY,
+    mode: ScalarDimensionMode.Clamped,
+    min: 0,
+    max: 1,
+  },
   symbol: {
     mode: ResourceDimensionMode.Fixed,
     fixed: 'img/icons/marker/circle.svg',
@@ -149,6 +155,7 @@ export interface StyleConfigFields {
   size?: string;
   text?: string;
   rotation?: string;
+  opacity?: string;
 }
 
 export interface StyleDimensions {
@@ -156,6 +163,7 @@ export interface StyleDimensions {
   size?: DimensionSupplier<number>;
   text?: DimensionSupplier<string>;
   rotation?: DimensionSupplier<number>;
+  opacity?: DimensionSupplier<number>;
 }
 
 export interface StyleConfigState {

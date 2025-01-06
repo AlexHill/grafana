@@ -110,6 +110,9 @@ export const markersLayer: MapLayerRegistryItem<MarkersConfig> = {
         if (dims.rotation) {
           values.rotation = dims.rotation.get(idx);
         }
+        if (dims.opacity) {
+          values.opacity = dims.opacity.get(idx);
+        }
         return style.maker(values);
       });
     }

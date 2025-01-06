@@ -33,14 +33,8 @@ const MarkerShapePath = {
 
 export function getFillColor(cfg: StyleConfigValues) {
   const opacity = cfg.opacity == null ? 0.8 : cfg.opacity;
-  if (opacity === 1) {
-    return new Fill({ color: cfg.color });
-  }
-  if (opacity > 0) {
-    const color = tinycolor(cfg.color).setAlpha(opacity).toRgbString();
-    return new Fill({ color });
-  }
-  return undefined;
+  const color = tinycolor(cfg.color).setAlpha(opacity).toRgbString();
+  return new Fill({ color });
 }
 
 export function getStrokeStyle(cfg: StyleConfigValues) {

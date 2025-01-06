@@ -41,7 +41,10 @@ export interface RouteConfig {
 const defaultOptions: RouteConfig = {
   style: {
     ...defaultStyleConfig,
-    opacity: 1,
+    opacity: {
+      ...defaultStyleConfig.opacity,
+      fixed: 1.0,
+    },
     lineWidth: 2,
   },
   arrow: 0,
@@ -115,7 +118,7 @@ export const routeLayer: MapLayerRegistryItem<RouteConfig> = {
 
         const styles = [];
         const geom = feature.getGeometry();
-        const opacity = style.config.opacity ?? 1;
+        const opacity = style.config.opacity?.fixed ?? 1;
         if (geom instanceof SimpleGeometry) {
           const coordinates = geom.getCoordinates();
           if (coordinates) {

@@ -63,7 +63,12 @@ describe('Worldmap Migrations', () => {
                   "color": {
                     "fixed": "dark-green",
                   },
-                  "opacity": 0.4,
+                  "opacity": {
+                    "fixed": 0.4,
+                    "max": 1,
+                    "min": 0,
+                    "mode": "clamped",
+                  },
                   "rotation": {
                     "fixed": 0,
                     "max": 360,

@@ -10,7 +10,11 @@ describe('style utils', () => {
         field: 'Price',
         fixed: 'dark-green',
       },
-      opacity: 0.4,
+      opacity: {
+        fixed: 0.4,
+        min: 0,
+        max: 1,
+      },
       size: {
         field: 'Count',
         fixed: 5,

@@ -52,7 +52,7 @@ export const getActions = (panel: GeomapPanel) => {
           config: cloneDeep(item.defaultOptions),
           location: item.showLocation ? { mode: FrameGeometrySourceMode.Auto } : undefined,
           tooltip: true,
-          ...(!item.hideOpacity && { opacity: defaultStyleConfig.opacity }),
+          ...(!item.hideOpacity && { opacity: defaultStyleConfig.opacity.fixed }),
         },
         false
       ).then((lyr) => {

@@ -41,7 +41,7 @@ export async function getStyleConfigState(cfg?: StyleConfig): Promise<StyleConfi
     fields,
     base: {
       color: config.theme2.visualization.getColorByName(cfg.color?.fixed ?? defaultStyleConfig.color.fixed),
-      opacity: cfg.opacity ?? defaultStyleConfig.opacity,
+      opacity: cfg.opacity?.fixed ?? defaultStyleConfig.opacity.fixed,
       lineWidth: cfg.lineWidth ?? 1,
       size: cfg.size?.fixed ?? defaultStyleConfig.size.fixed,
       rotation: cfg.rotation?.fixed ?? defaultStyleConfig.rotation.fixed, // add ability follow path later
@@ -58,6 +58,9 @@ export async function getStyleConfigState(cfg?: StyleConfig): Promise<StyleConfi
   }
   if (cfg.rotation?.field?.length) {
     fields.rotation = cfg.rotation.field;
+  }
+  if (cfg.opacity?.field?.length) {
+    fields.opacity = cfg.opacity.field;
   }
 
   if (hasText) {

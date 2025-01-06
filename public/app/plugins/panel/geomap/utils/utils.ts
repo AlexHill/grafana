@@ -21,6 +21,7 @@ export function getStyleDimension(
     dims.color = getColorDimension(frame, customStyleConfig.color ?? defaultStyleConfig.color, theme);
     dims.size = getScaledDimension(frame, customStyleConfig.size ?? defaultStyleConfig.size);
     dims.rotation = getScalarDimension(frame, customStyleConfig.rotation ?? defaultStyleConfig.rotation);
+    dims.opacity = getScalarDimension(frame, customStyleConfig.opacity ?? defaultStyleConfig.opacity);
     if (customStyleConfig.text && (customStyleConfig.text.field || customStyleConfig.text.fixed)) {
       dims.text = getTextDimension(frame, customStyleConfig.text!);
     }
@@ -37,6 +38,9 @@ export function getStyleDimension(
       }
       if (style.fields.rotation) {
         dims.rotation = getScalarDimension(frame, style.config.rotation ?? defaultStyleConfig.rotation);
+      }
+      if (style.fields.opacity) {
+        dims.opacity = getScalarDimension(frame, style.config.opacity ?? defaultStyleConfig.opacity);
       }
     }
   }
